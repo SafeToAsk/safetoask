@@ -2,7 +2,7 @@
 
 **AI safety for kids.** A browser extension that warns kids before they share personal details with AI chats, and nudges them to learn instead of copying homework.
 
-**Website and downloads:** https://safetoask.github.io/safetoask/
+**Website and downloads:** https://safetoask-docs.vercel.app/
 
 ## What it does
 
@@ -15,7 +15,7 @@ Works on ChatGPT, Gemini, Google AI Mode, Meta AI, Copilot and Claude, in Chrome
 
 ## Privacy
 
-Every check runs inside the browser. There is no account, no server, no analytics and no remote code. Full messages are never stored. Read the [privacy policy](https://safetoask.github.io/safetoask/privacy.html).
+Every check runs inside the browser. There is no account, no server, no analytics and no remote code. Full messages are never stored. Read the [privacy policy](https://safetoask-docs.vercel.app/privacy.html).
 
 ## Install
 
