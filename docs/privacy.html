@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeToAsk privacy policy</title>
+<meta name="claude:search" content="Privacy policy for the SafeToAsk browser extension. It explains what the extension reads, including homework request checks, what it stores on the device, and that it shares nothing. A plain, readable policy page with a short summary at the top.">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#151515,#f2ece8);--mute:light-dark(#5b5552,#b3aaa5);--red:light-dark(#ff4a1c,#ff6a40);--card:light-dark(#f7f4f2,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Condensed",Impact,sans-serif;font-weight:800;line-height:1.05}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:40px 0 32px}
+header h1{font-size:clamp(36px,7vw,52px);margin:0 0 8px}
+header p{margin:0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:28px 0}
+.sum div{background:var(--card);border-radius:10px;padding:14px 16px}
+.sum b{display:block;font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;color:var(--red)}
+main h2{font-size:28px;margin:32px 0 8px}
+main ul{padding-left:22px}
+.blank{display:inline-block;min-width:16em;border-bottom:2px solid var(--mute)}
+footer{color:var(--mute);font-size:14px;padding:32px 0}
+</style>
+<header><div class="w">
+  <h1>SafeToAsk privacy policy</h1>
+  <p>Effective December 12, 2026 (updated for version 1.4.0)</p>
+</div></header>
+<main class="w">
+  <div class="sum">
+    <div><b>On this device</b>All checks run locally in your browser.</div>
+    <div><b>No messages kept</b>Full chat messages are never stored.</div>
+    <div><b>Nothing shared</b>No data goes to us or anyone else.</div>
+  </div>
+
+  <h2>What the extension does</h2>
+  <p>SafeToAsk warns before personal details, such as names, ages, schools, addresses, phone numbers, emails and passwords, are sent to supported AI chat websites. It can also spot requests for the AI to do homework, such as "write my essay," and suggest asking for help learning instead. A parent or other adult turns it on with a PIN.</p>
+
+  <h2>Browsers</h2>
+  <p>The extension works in Chrome, Microsoft Edge, Brave, Opera and Firefox. It behaves the same way and follows this policy in every browser.</p>
+
+  <h2>What it reads</h2>
+  <p>While the guard is turned on, it reads the text typed into the message box on supported AI chat sites, at the moment a message is sent. Supported sites are claude.ai, chatgpt.com, chat.openai.com, gemini.google.com, copilot.microsoft.com, copilot.com, meta.ai, and google.com (the search box and Google AI Mode). It does not read other websites, other tabs, browsing history, or messages already in a conversation.</p>
+
+  <h2>What it stores</h2>
+  <p>The extension saves the following in the browser's local extension storage on this device only:</p>
+  <ul>
+    <li>A one-way hash of the parent PIN. The PIN itself is not stored.</li>
+    <li>Settings: whether the guard is on, when it turns off, warn or block mode, and the homework setting.</li>
+    <li>A log of warnings: the type of detail found, a masked preview (for example "Jo******s"), the site, the time, and what the user chose to do. For homework requests, it keeps only the reason flagged (for example "Asks for the answers"), never the message. Up to the 300 most recent entries are kept.</li>
+    <li>The date the disclosure was accepted.</li>
+  </ul>
+  <p>Full message text is never stored.</p>
+
+  <h2>What it shares</h2>
+  <p>Nothing. The extension makes no network requests, uses no analytics, and loads no remote code. We do not sell, transfer or disclose any data. Chrome Web Store limited use requirements apply, and we follow them.</p>
+
+  <h2>Children</h2>
+  <p>The extension is meant to be installed and set up by a parent or guardian. A visible "Privacy check on" badge always shows on the page while it is active, so the child knows. Because no data leaves the device, we collect no information from children.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Clear the warning log any time from the parent settings.</li>
+    <li>Turn the guard off from the parent settings.</li>
+    <li>Remove the extension to delete all of its stored data.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be posted here with a new effective date.</p>
+
+  <h2>Contact</h2>
+  <p>Developer: SafeToAsk</p>
+  <p>Questions, requests or concerns: open an issue at <a href="https://github.com/SafeToAsk/safetoask/issues">github.com/SafeToAsk/safetoask/issues</a>. The extension’s full source code is public in the same place, so anyone can check what it does.</p>
+</main>
+<footer class="w"><a href="https://safetoask.github.io/safetoask/">Back to SafeToAsk</a> · SafeToAsk is an independent extension and is not affiliated with any AI company.</footer>
+</body>
+</html>

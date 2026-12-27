@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SafeToAsk</title>
+<style>
+:root{--red:#ff4a1c;--ink:#111;--mute:#666;--line:#e6e0dd;--card:#f7f4f2}
+*{box-sizing:border-box}
+body{margin:0;width:360px;font:14px/1.5 system-ui,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--red);color:#fff;padding:14px 16px}
+header h1{margin:0;font:800 22px/1.1 system-ui,sans-serif}
+header p{margin:4px 0 0;font-size:13px}
+main{padding:14px 16px}
+section[hidden]{display:none}
+h2{font-size:15px;margin:0 0 8px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;font:16px system-ui,sans-serif;padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+button{font:600 14px system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:var(--card)}
+.dot{width:12px;height:12px;border-radius:50%;background:#bbb;flex:none}
+.dot.on{background:#1aa35a}
+.err{color:#c0280b;font-size:13px;min-height:18px;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.stats+.stats{margin-top:8px}
+.stats+.stats b{color:#2f6fed}
+#groups{margin-top:12px}
+.stats div{background:var(--card);border-radius:8px;padding:8px;text-align:center}
+.stats b{display:block;font:800 22px system-ui,sans-serif}
+.stats span{font-size:12px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:9.5em 1fr 2em;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.bar i{display:block;height:10px;border-radius:3px;background:var(--red)}
+.bar em{font-style:normal;text-align:right;font-weight:600}
+.log{max-height:220px;overflow:auto;margin-top:8px;border-top:1px solid var(--line)}
+.log div{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.log small{color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#eee;margin-left:4px}
+.tag.hot{background:var(--red);color:#fff}
+.access{background:#fff4e5;border:1px solid #f3c98b;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.access p{margin:0 0 8px}
+.note{font-size:12px;color:var(--mute);margin:10px 0 0}
+.disc{background:var(--card);border-radius:10px;padding:10px 12px;font-size:13px}
+.disc p{margin:4px 0}
+label.chk{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0 0}
+label.chk input{width:18px;height:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SafeToAsk</h1>
+  <p>Warns before personal details reach an AI chat.</p>
+</header>
+<main>
+  <div id="access" class="access" hidden>
+    <p><b>One more step.</b> Allow SafeToAsk on the AI chat sites so it can check messages there.</p>
+    <button class="go" id="grant">Allow on AI chat sites</button>
+  </div>
+  <section id="setup" hidden>
+    <h2>Before you start</h2>
+    <div class="disc">
+      <p><b>What this extension reads:</b> the text typed into the message box on supported AI chat sites, at the moment it is sent, while the guard is on.</p>
+      <p><b>Why:</b> to warn before personal details are shared, and to spot requests for the AI to do homework.</p>
+      <p><b>What it keeps:</b> a local log of warnings with the type of detail or request, a masked preview, the site and the time. Full messages are never stored.</p>
+      <p><b>What it shares:</b> nothing. All checks run on this device. No data is sent to the developer or anyone else.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="agree"> I understand and agree</label>
+    <h2 style="margin-top:14px">Create a parent PIN</h2>
+    <p>Only someone with this PIN can turn the guard on or off, or see the activity log.</p>
+    <label for="p1">PIN (4 to 8 digits)</label>
+    <input id="p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+    <label for="p2">Confirm PIN</label>
+    <input id="p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+    <p class="err" id="setupErr"></p>
+    <div class="row"><button class="go" id="savePin">Save PIN</button></div>
+  </section>
+
+  <section id="locked" hidden>
+    <div class="status"><span class="dot" id="lDot"></span><span id="lText"></span></div>
+    <p class="note">This guard is set up by a parent. It warns before names, schools, addresses, passwords and similar details are sent. Parents see that a warning happened, not your full messages.</p>
+    <label for="pin">Parent PIN</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password">
+    <p class="err" id="pinErr"></p>
+    <div class="row"><button class="go" id="unlock">Parent settings</button></div>
+  </section>
+
+  <section id="parent" hidden>
+    <div class="status"><span class="dot" id="pDot"></span><span id="pText"></span></div>
+    <label for="dur">Turn on for</label>
+    <select id="dur">
+      <option value="60">1 hour</option>
+      <option value="120">2 hours</option>
+      <option value="midnight">Until midnight</option>
+      <option value="0">Until I turn it off</option>
+    </select>
+    <label for="mode">When personal details are found</label>
+    <select id="mode">
+      <option value="warn">Warn, let them decide</option>
+      <option value="block">Block high-risk details, warn on the rest</option>
+    </select>
+    <label for="learning">When the AI is asked to do homework</label>
+    <select id="learning">
+      <option value="nudge">Suggest learning instead, let them decide</option>
+      <option value="strict">Learning only: hints and explanations, no finished answers</option>
+      <option value="off">Don't check for homework</option>
+    </select>
+    <div class="row">
+      <button class="go" id="start">Turn on</button>
+      <button id="stop">Turn off</button>
+    </div>
+
+    <h2 style="margin-top:18px">Last 7 days</h2>
+    <div class="stats">
+      <div><b id="sWarn">0</b><span>privacy warnings</span></div>
+      <div><b id="sFix">0</b><span>fixed by child</span></div>
+      <div><b id="sSent">0</b><span>sent anyway</span></div>
+    </div>
+    <div class="stats">
+      <div><b id="hAsk">0</b><span>homework requests</span></div>
+      <div><b id="hLearn">0</b><span>switched to learning</span></div>
+      <div><b id="hSent">0</b><span>sent as is</span></div>
+    </div>
+    <div id="groups"></div>
+    <div class="log" id="log"></div>
+    <div class="row">
+      <button id="clear">Clear log</button>
+      <button id="lock">Lock</button>
+    </div>
+    <p class="note">Values are masked in the log. Full messages are never stored.</p>
+  </section>
+</main>
+<script src="patterns.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
