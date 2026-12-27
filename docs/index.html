@@ -237,6 +237,30 @@ html{scroll-padding-top:88px;scroll-behavior:smooth}
 </section>
 
 <style>
+.gaps{border-top:1px solid var(--line)}
+.gaps .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:end;margin-bottom:44px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid3 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}
+.grid3 small{display:block;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);margin-bottom:10px}
+.grid3 h3{font-size:22px;letter-spacing:-.01em;margin-bottom:10px}
+.grid3 p{margin:0;color:var(--text);font-size:17px}
+@media(max-width:960px){.gaps .head{grid-template-columns:minmax(0,1fr);gap:0}.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec gaps" id="lockdown">
+  <div class="w">
+    <div class="head">
+      <div><span class="eyebrow">Close the gaps</span><h2>Keep AI in the browser.</h2></div>
+      <p class="lead">SafeToAsk works in web browsers. It can't see the ChatGPT, Claude or other AI desktop and phone apps. Block those apps with the parental controls you already have, so every chat happens where SafeToAsk can help.</p>
+    </div>
+    <div class="grid3">
+      <div><small>Mac</small><h3>Use Screen Time</h3><p>Turn on Screen Time for your child's account and block or limit the AI desktop apps. Allow the browser that has SafeToAsk.</p></div>
+      <div><small>Windows</small><h3>Use Microsoft Family Safety</h3><p>Add your child to your Microsoft family and block the AI apps under app and game limits. Allow the browser that has SafeToAsk.</p></div>
+      <div><small>Phones and tablets</small><h3>Use Screen Time or Family Link</h3><p>Block or require approval for AI apps on iPhone and iPad with Screen Time, or on Android with Google Family Link.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
 .try{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
 .box label{display:block;font-weight:600;margin-bottom:10px}
@@ -286,6 +310,7 @@ html{scroll-padding-top:88px;scroll-behavior:smooth}
       <details><summary>Can my child turn it off?</summary><p>Settings need the parent PIN. A child with access to the browser's extensions page could still remove it, so pair it with a supervised Chrome profile through Google Family Link, or a school-managed Chromebook.</p></details>
       <details><summary>Does it catch everything?</summary><p>No. It looks for common patterns, so it can miss details written in unusual ways. Think of it as a safety net and a conversation starter, not a guarantee.</p></details>
       <details><summary>Which browsers can I use?</summary><p>Chrome, Edge, Brave, Opera and Firefox on computers and Chromebooks. It checks ChatGPT, Gemini, Google AI Mode, Meta AI, Copilot and Claude. Safari and phones aren't supported yet.</p></details>
+      <details><summary>Does it work in the ChatGPT or Claude desktop apps?</summary><p>No. Browser extensions only run inside a browser, so SafeToAsk can't see desktop or phone apps. To keep every chat covered, block those apps with Screen Time, Microsoft Family Safety or Google Family Link, and have your child use AI in the browser instead. <a href="#lockdown">See how</a>.</p></details>
     </div>
   </div>
 </section>
